@@ -7,3 +7,6 @@
 [submodule "lib/BOSL2"]
 	path = lib/BOSL2
 	url = git@github.com:BelfrySCAD/BOSL2.git
+[submodule "storage"]
+	path = storage
+	url = git@github.com:anoblet/storage.git
