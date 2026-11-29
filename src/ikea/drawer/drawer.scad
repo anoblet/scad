@@ -2,10 +2,10 @@ include <../../common/common.scad>
 
 // Parameters
 totalWidth = 296;
-columns = 3;
-width = (totalWidth / columns);
-// depth = totalWidth / columns;
-depth = 30;
+columns = 5;
+width = (totalWidth / columns) * 3;
+depth = totalWidth / columns * 3;
+// depth = 30;
 // width = 24;
 height = 48;
 thickness = 2;
