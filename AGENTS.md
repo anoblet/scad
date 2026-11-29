@@ -30,7 +30,7 @@ When instructions conflict, follow the higher-priority item.
 
 - Use Node.js LTS with `pnpm` for package management.
 - Use the pinned OpenSCAD AppImage in `bin/` for export consistency.
-- Keep generated outputs in `out/` (gitignored).
+- Write each export beside its source `.scad` file.
 
 ## SCAD Authoring Contract
 
@@ -42,27 +42,21 @@ When instructions conflict, follow the higher-priority item.
 - Avoid top-level `$fn/$fa/$fs` overrides; apply quality overrides locally when needed.
 - Units are millimeters and Z is up.
 
-## Validation Commands
+## Export Commands
 
-- `npm run scad:check`
-- `npm run scad:validate`
-- `npm run scad:release`
-- `npm run scad:inventory`
-- Single target validate: `npm run scad:validate -- --id <target>`
-- Single target release: `npm run scad:release -- --id <target>`
+- Export one or more models with `python3 scripts/scad-export.py <model.scad> ...`.
+- Select formats with repeatable `--format` options. See [the export guide](docs/exporting.md).
 
 ## Change Boundaries
 
 - Keep edits scoped to the user request; avoid unrelated refactors.
-- Do not hand-edit generated outputs under `out/`.
+- Regenerate exports from their source models.
 - When changing export targets, update `export.manifest.json` and related docs as needed.
 
 ## Definition of Done
 
-- Model or geometry behavior changes: run at least `npm run scad:validate` for affected targets.
-- Manifest/export pipeline changes: run `npm run scad:check` and `npm run scad:validate`.
-- Release-output-impacting changes: run `npm run scad:release` for impacted targets.
-- Inventory/reporting changes: run `npm run scad:inventory`.
+- Model or geometry behavior changes must be verified by exporting the affected models.
+- Export pipeline changes must be verified with representative models and formats.
 - Documentation-only changes: ensure commands and paths are still accurate.
 
 ## Nested AGENTS.md Policy

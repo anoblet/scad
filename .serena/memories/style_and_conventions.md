@@ -2,5 +2,5 @@
 - Exportable SCAD files should define module main() { ... } and call main(); at EOF.
 - Avoid include-time geometry outside main() in module/library surfaces.
 - Units are millimeters and Z is up.
-- Keep edits scoped; do not hand-edit generated outputs under out/.
+- Keep edits scoped; regenerate exports beside their source models.
 - Use pnpm/Node.js tooling for repository scripts.

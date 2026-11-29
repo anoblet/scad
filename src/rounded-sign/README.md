@@ -30,12 +30,12 @@ labels are rejected.
 Export from the repository root with Python 3 and a compatible OpenSCAD:
 
 ```sh
-python3 src/rounded-sign/export.py
+python3 scripts/scad-export.py src/rounded-sign/rounded-sign.scad
 # Optional overrides:
-python3 src/rounded-sign/export.py --openscad ./OpenSCAD-2026.11.18-x86_64.AppImage -D 'label="Please close the door"' -D 'fontSize=16'
+python3 scripts/scad-export.py src/rounded-sign/rounded-sign.scad --openscad ./bin/OpenSCAD-2026.11.18-x86_64.AppImage -D 'label="Please close the door"' -D 'fontSize=16'
 ```
 
-The script uses OpenSCAD on PATH or the single root `OpenSCAD*.AppImage`.
+The script uses the single `OpenSCAD*.AppImage` in `bin/` or OpenSCAD on PATH.
 All generated files are written beside `rounded-sign.scad` in `src/rounded-sign/`,
 regardless of the directory from which the script is run.
 It renders each material separately and packages `src/rounded-sign/sign.3mf`
@@ -53,7 +53,7 @@ as parts of one object and preserve their original positions. Do not drop the
 text part onto the build plate independently. STL does not store colors.
 `part="all"` is the model default for preview and combined exports.
 
-The root `OpenSCAD-2026.11.18-x86_64.AppImage` was verified with this model.
+The pinned `bin/OpenSCAD-2026.11.18-x86_64.AppImage` was verified with this model.
 The script sets `QT_QPA_PLATFORM=offscreen` and `APPIMAGE_EXTRACT_AND_RUN=1`
 unless already set. This build supports `textmetrics()` without an
 experimental feature flag.
@@ -62,7 +62,3 @@ For reuse, `use <rounded-sign.scad>` imports `rounded_sign(...)` without emittin
 the default sign. Include the repository's `common.scad` in the calling model
 to set tessellation defaults, and register the font with
 `use <path/to/rounded-sign/fonts/GoogleSans.ttf>` (relative to the calling file).
-
-This checkout does not contain the documented `scad:validate` / `scad:release`
-scripts, export manifest, or pinned `bin/` AppImage. Use the model export script
-above until that export tooling is available.

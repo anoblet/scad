@@ -1,6 +1,3 @@
-- Validate all targets: npm run scad:validate
-- Check manifest/targets: npm run scad:check
-- Release/export: npm run scad:release
-- Build inventory: npm run scad:inventory
-- Validate one target: npm run scad:validate -- --id <target>
-- Release one target: npm run scad:release -- --id <target>
+- Export one or more models: `python3 scripts/scad-export.py <model.scad> ...`
+- Select output formats: `python3 scripts/scad-export.py -f stl -f png src/block.scad`
+- Export the multipart rounded sign: `python3 scripts/scad-export.py src/rounded-sign/rounded-sign.scad`

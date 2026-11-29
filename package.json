@@ -15,10 +15,10 @@
   "author": "",
   "main": "index.js",
   "scripts": {
-    "commit": "npm run git:commit",
+    "commit": "pnpm run git:commit",
     "git:commit": "wireit",
     "git:push": "wireit",
-    "push": "npm run git:push"
+    "push": "pnpm run git:push"
   },
   "devDependencies": {
     "sort-package-json": "^2.4.1",

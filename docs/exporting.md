@@ -1,45 +1,19 @@
 # Exporting
 
-This repo exports models using the pinned OpenSCAD AppImage.
+Use Python 3 to export one or more OpenSCAD models. Each output is written beside
+its source `.scad` file.
 
-## Manifest
-
-- Manifest: `export.manifest.json`
-- Outputs: `out/` (ignored by git)
-
-Minimal example:
-
-```json
-{
-  "version": 1,
-  "outputsDir": "out",
-  "targets": [
-    {
-      "id": "tray-coffee",
-      "path": "packages/tray/coffee.scad",
-      "formats": ["png", "stl"]
-    }
-  ],
-  "checks": {
-    "includeNoGeometry": ["packages/modules/modules.scad"]
-  }
-}
+```sh
+python3 scripts/scad-export.py src/block.scad
+python3 scripts/scad-export.py -f stl -f png src/block.scad src/bowl/bowl.scad
+python3 scripts/scad-export.py src/rounded-sign/rounded-sign.scad
 ```
 
-## Commands
+The default format is STL. For the rounded sign, the default produces the
+[multipart 3MF and separate material files](../src/rounded-sign/README.md).
+Use `-f` to select native OpenSCAD formats for the supplied models. Use `-D`
+for parameter overrides. Both options can be repeated.
 
-- Validate (PNGs only): `npm run scad:validate`
-- Release (STL + PNG): `npm run scad:release`
-- Library checks (include-time geometry): `npm run scad:check`
-- Inventory snapshot: `npm run scad:inventory`
-
-Run a single target:
-
-- `npm run scad:validate -- --id tray-coffee`
-- `npm run scad:release -- --id tray-coffee`
-
-## Notes
-
-- The exporter sets `APPIMAGE_EXTRACT_AND_RUN=1` for FUSE-less environments.
-- Warnings and errors are treated as failures.
-- Output layout is `out/<mode>/<targetId>/` where `<mode>` is `validate` or `release`.
+The exporter uses the OpenSCAD AppImage when `bin/` contains exactly one, or
+OpenSCAD on PATH otherwise. Use `--openscad` to select a specific executable.
+Existing files with the same output names are overwritten.

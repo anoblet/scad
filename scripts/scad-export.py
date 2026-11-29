@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export separate material volumes as a single multipart 3MF assembly."""
+"""Export OpenSCAD models beside their source files."""
 
 import argparse
 import os
@@ -18,26 +18,21 @@ def tag(name):
     return f"{{{CORE}}}{name}"
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--openscad", help="OpenSCAD executable or AppImage path")
-    parser.add_argument("-D", dest="defines", action="append", default=[],
-                        help="OpenSCAD parameter override (repeatable)")
-    args = parser.parse_args()
-    root = Path(__file__).resolve().parents[2]
-    executable = args.openscad or shutil.which("openscad")
-    if executable is None:
-        images = sorted(root.glob("OpenSCAD*.AppImage"))
-        if len(images) != 1:
-            parser.error("Pass --openscad with the path to an OpenSCAD executable")
-        executable = str(images[0])
-    elif Path(executable).exists():
-        executable = str(Path(executable).resolve())
+ROOT = Path(__file__).resolve().parents[1]
+ROUNDED_SIGN = ROOT / "src/rounded-sign/rounded-sign.scad"
 
-    output = Path(__file__).resolve().parent
-    env = dict(os.environ)
-    env.setdefault("QT_QPA_PLATFORM", "offscreen")
-    env.setdefault("APPIMAGE_EXTRACT_AND_RUN", "1")
+
+def export_model(command, env, model_path, outputs, defines=()):
+    arguments = list(command)
+    for define in defines:
+        arguments.extend(["-D", define])
+    for output in outputs:
+        arguments.extend(["-o", str(output)])
+    subprocess.run([*arguments, str(model_path)], env=env, check=True)
+
+
+def export_rounded_sign(command, env, model_path):
+    output = model_path.parent
     model = ET.Element(tag("model"), {"unit": "millimeter", "xml:lang": "en-US"})
     resources = ET.SubElement(model, tag("resources"))
     materials = ET.SubElement(resources, tag("basematerials"), {"id": "1"})
@@ -46,13 +41,8 @@ def main():
 
     for index, (part, name) in enumerate([("base", "Black base"), ("text", "White lettering")]):
         part_file = output / f"{part}.3mf"
-        command = [executable, "--hardwarnings"]
-        for define in args.defines:
-            command.extend(["-D", define])
-        command.extend(["-D", f'part="{part}"', "-o", str(part_file),
-                        "-o", str(output / f"{part}.stl"),
-                        str(output / "rounded-sign.scad")])
-        subprocess.run(command, env=env, check=True)
+        export_model(command, env, model_path, [part_file, output / f"{part}.stl"],
+                     [f'part="{part}"'])
         with zipfile.ZipFile(part_file) as archive:
             source = ET.fromstring(archive.read("3D/3dmodel.model"))
         meshes = source.findall(f".//{tag('mesh')}")
@@ -91,6 +81,50 @@ def main():
 </Relationships>''')
         archive.writestr("3D/3dmodel.model", ET.tostring(model, encoding="utf-8", xml_declaration=True))
     print(f"Exported {destination} with separate black base and white lettering volumes")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("models", nargs="+", type=Path, metavar="MODEL.scad")
+    parser.add_argument("--openscad", help="OpenSCAD executable or AppImage path")
+    parser.add_argument("-f", "--format", dest="formats", action="append",
+                        metavar="EXT", help="OpenSCAD output extension (repeatable)")
+    parser.add_argument("-D", dest="defines", action="append", default=[],
+                        help="OpenSCAD parameter override (repeatable)")
+    args = parser.parse_args()
+
+    models = [path.resolve() for path in args.models]
+    for path in models:
+        if path.suffix.lower() != ".scad" or not path.is_file():
+            parser.error(f"Expected an existing .scad file: {path}")
+    formats = list(dict.fromkeys(ext.lower().lstrip(".") for ext in args.formats or []))
+    for ext in formats:
+        if not ext.isascii() or not ext.isalnum() or ext == "scad":
+            parser.error(f"Invalid export format: {ext!r}")
+
+    images = sorted((ROOT / "bin").glob("OpenSCAD*.AppImage"))
+    executable = args.openscad or (str(images[0]) if len(images) == 1 else shutil.which("openscad"))
+    if executable is None:
+        parser.error("Pass --openscad with the path to an OpenSCAD executable")
+    if Path(executable).is_file():
+        executable = str(Path(executable).resolve())
+
+    command = [executable, "--hardwarnings"]
+    for define in args.defines:
+        command.extend(["-D", define])
+    env = dict(os.environ)
+    env.setdefault("QT_QPA_PLATFORM", "offscreen")
+    env.setdefault("APPIMAGE_EXTRACT_AND_RUN", "1")
+
+    try:
+        for path in models:
+            if path == ROUNDED_SIGN and not formats:
+                export_rounded_sign(command, env, path)
+            else:
+                outputs = [path.with_suffix(f".{ext}") for ext in formats or ["stl"]]
+                export_model(command, env, path, outputs)
+    except (OSError, subprocess.CalledProcessError, ValueError, zipfile.BadZipFile) as error:
+        parser.exit(1, f"Export failed: {error}\n")
 
 
 if __name__ == "__main__":
