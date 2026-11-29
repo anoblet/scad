@@ -1,1 +1,0 @@
-../../copilot/.github/agents/supervisor.agent.md

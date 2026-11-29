@@ -1,1 +1,0 @@
-../copilot/.github/copilot-instructions.md

@@ -1,1 +1,0 @@
-../../copilot/.github/agents/test.agent.md
