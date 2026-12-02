@@ -20,7 +20,7 @@ When instructions conflict, follow the higher-priority item.
 - `src/`: OpenSCAD models and model families.
 - `packages/`: shared/common package content used by this repository.
 - `docs/`: conventions, SCAD contract, export workflow, and inventory docs.
-- `scripts/`: export and inventory automation (`scad-export.mjs`, `scad-inventory.mjs`).
+- `scripts/`: OpenSCAD export automation (`export.py`).
 - `export.manifest.json`: export target definitions and checks.
 - `bin/`: pinned OpenSCAD AppImage for reproducible exports.
 - `.copilot/sessions/`: per-session artifacts (`prompt.md`, `research.md`, `question.md`, `plan.md`, `implement.md`).
@@ -44,7 +44,7 @@ When instructions conflict, follow the higher-priority item.
 
 ## Export Commands
 
-- Export one or more models with `python3 scripts/scad-export.py <model.scad> ...`.
+- Export one or more models with `python3 scripts/export.py <model.scad> ...`.
 - Select formats with repeatable `--format` options. See [the export guide](docs/exporting.md).
 
 ## Change Boundaries
@@ -87,6 +87,8 @@ When instructions conflict, follow the higher-priority item.
 
 Use the #todo function. Do not stop until you have completed all of the tasks with the #todo function.
 
-Do not modify the git history. Do not checkout or restore any file. Do not commit any changes. If the git state is not clean, assume that any uncommitted changes are intentional.
+Commit and push reviewed changes when authorized, following the `anoblet-commit` skill. Do not rewrite git history or checkout or restore any file. If the git state is not clean, assume that any uncommitted changes are intentional.
 
 Ignore the git state of the [copilot](copilot/) directory.
+
+@RTK.md

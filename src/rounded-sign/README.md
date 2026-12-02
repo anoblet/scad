@@ -30,28 +30,18 @@ labels are rejected.
 Export from the repository root with Python 3 and a compatible OpenSCAD:
 
 ```sh
-python3 scripts/scad-export.py src/rounded-sign/rounded-sign.scad
+python3 scripts/export.py src/rounded-sign/rounded-sign.scad
 # Optional overrides:
-python3 scripts/scad-export.py src/rounded-sign/rounded-sign.scad --openscad ./bin/OpenSCAD-2026.11.18-x86_64.AppImage -D 'label="Please close the door"' -D 'fontSize=16'
+python3 scripts/export.py src/rounded-sign/rounded-sign.scad --openscad ./bin/OpenSCAD-2026.11.18-x86_64.AppImage -D 'label="Please close the door"' -D 'fontSize=16'
 ```
 
-The script uses the single `OpenSCAD*.AppImage` in `bin/` or OpenSCAD on PATH.
-All generated files are written beside `rounded-sign.scad` in `src/rounded-sign/`,
-regardless of the directory from which the script is run.
-It renders each material separately and packages `src/rounded-sign/sign.3mf`
-as one assembly containing two named mesh objects: **Black base** and
-**White lettering**, with distinct base material colors. Both retain their
-original coordinates, so the lettering stays flush inside the plate. Direct
-OpenSCAD export of the combined model merges the geometry; use this script
-for the multipart 3MF.
-
-Slicers may require assigning the two parts to black and white filament slots;
-3MF material colors do not configure a printer's filament slots. Expand the
-sign's parts in the slicer's object list to select each material volume.
-The script also exports `base.stl` and `text.stl` as a fallback. Import both
-as parts of one object and preserve their original positions. Do not drop the
-text part onto the build plate independently. STL does not store colors.
-`part="all"` is the model default for preview and combined exports.
+The default export writes `rounded-sign.3mf` beside the source as a combined
+mesh. To export separate material meshes, run with `-D 'part="base"'` and
+`-D 'part="text"'` in separate runs. Give each output a distinct name before
+running the next export, since the exporter uses the source filename each time.
+In the slicer, import both meshes as parts of one object and preserve their
+original positions. Assign the base and lettering to their respective filament
+slots.
 
 The pinned `bin/OpenSCAD-2026.11.18-x86_64.AppImage` was verified with this model.
 The script sets `QT_QPA_PLATFORM=offscreen` and `APPIMAGE_EXTRACT_AND_RUN=1`

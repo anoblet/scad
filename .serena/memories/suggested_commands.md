@@ -1,3 +1,2 @@
-- Export one or more models: `python3 scripts/scad-export.py <model.scad> ...`
-- Select output formats: `python3 scripts/scad-export.py -f stl -f png src/block.scad`
-- Export the multipart rounded sign: `python3 scripts/scad-export.py src/rounded-sign/rounded-sign.scad`
+- Export one or more models: `python3 scripts/export.py <model.scad> ...`
+- Select output formats: `python3 scripts/export.py -f stl -f png src/block.scad`

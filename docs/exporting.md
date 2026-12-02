@@ -4,13 +4,11 @@ Use Python 3 to export one or more OpenSCAD models. Each output is written besid
 its source `.scad` file.
 
 ```sh
-python3 scripts/scad-export.py src/block.scad
-python3 scripts/scad-export.py -f stl -f png src/block.scad src/bowl/bowl.scad
-python3 scripts/scad-export.py src/rounded-sign/rounded-sign.scad
+python3 scripts/export.py src/block.scad
+python3 scripts/export.py -f stl -f png src/block.scad src/bowl/bowl.scad
 ```
 
-The default format is STL. For the rounded sign, the default produces the
-[multipart 3MF and separate material files](../src/rounded-sign/README.md).
+The default format is 3MF.
 Use `-f` to select native OpenSCAD formats for the supplied models. Use `-D`
 for parameter overrides. Both options can be repeated.
 
