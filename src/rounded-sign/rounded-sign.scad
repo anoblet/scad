@@ -1,7 +1,7 @@
 include <../common/common.scad>
 use <fonts/GoogleSans.ttf>
 
-label = "Boxers";
+label = "Storage";
 fontSize = 12;
 font = "Google Sans:style=Bold";
 baseThickness = 2;
@@ -10,7 +10,7 @@ cornerRadius = 4;
 part = "all"; // "all", "base", or "text" for separate material exports.
 
 module rounded_sign(
-    label = "Boxers",
+    label = "Storage",
     font_size = 12,
     font = "Google Sans:style=Bold",
     base_thickness = 2,
